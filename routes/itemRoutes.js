@@ -20,7 +20,7 @@ router.post("/add-item", addItemController);
 router.put("/edit-item", editItemController);
 
 // method - delete
-router.post("/delete-item", deleteItemController);
+router.delete("/delete-item", deleteItemController);
 // method - post
 
 module.exports = router;
