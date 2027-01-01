@@ -7,11 +7,12 @@ import { useDispatch } from "react-redux";
 
 const Homepage = () => {
   const [itemsData, setItemsData] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("groceries");
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
   const dispatch = useDispatch();
 
   const categories = [
+    { name: "all" },
     { name: "groceries" },
     { name: "fruits" },
     { name: "vegetables" },
@@ -44,6 +45,10 @@ const Homepage = () => {
     getAllItems();
   }, []);
 
+  const filteredItems =
+    selectedCategory === "all"
+      ? itemsData
+      : itemsData.filter((i) => i.category === selectedCategory);
   return (
     <DefaultLayout>
       <div className="category-list">
@@ -61,13 +66,11 @@ const Homepage = () => {
       </div>
 
       <Row className="home-content-area">
-        {itemsData
-          .filter((i) => i.category === selectedCategory)
-          .map((item, index) => (
-            <Col key={index}>
-              <ItemList item={item} />
-            </Col>
-          ))}
+        {filteredItems.map((item) => (
+          <Col key={item._id}>
+            <ItemList item={item} />
+          </Col>
+        ))}
       </Row>
     </DefaultLayout>
   );
