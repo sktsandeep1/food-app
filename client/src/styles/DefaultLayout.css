@@ -273,7 +273,7 @@ form#normal_login .ant-form-item:last-child .login-form-button {
 }
 
 .home-content-area .ant-col .ant-card-cover img {
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .home-content-area .ant-card-body {
